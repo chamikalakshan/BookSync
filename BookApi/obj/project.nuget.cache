@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "VeG3x1ZXfNk=",
+  "success": true,
+  "projectFilePath": "/Users/chamikalakshan/Documents/My Project/Enhanzer Assignment/BookApi/BookApi.csproj",
+  "expectedPackageFiles": [
+    "/Users/chamikalakshan/.nuget/packages/microsoft.aspnetcore.openapi/9.0.9/microsoft.aspnetcore.openapi.9.0.9.nupkg.sha512",
+    "/Users/chamikalakshan/.nuget/packages/microsoft.openapi/1.6.17/microsoft.openapi.1.6.17.nupkg.sha512"
+  ],
+  "logs": []
+}

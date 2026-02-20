@@ -1,0 +1,331 @@
+/* ── Google Fonts ─────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/* ── ngx-toastr ────────────────────────────────────────────────── */
+@import 'ngx-toastr/toastr';
+
+/* ═══════════════════════════════════════════════════════════════
+   THEME TOKENS  (data-theme="dark" is the default)
+═══════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="dark"] {
+  --bg-base: #0a0c1e;
+  --bg-surface: rgba(255, 255, 255, 0.04);
+  --bg-surface-hov: rgba(124, 58, 237, 0.08);
+  --bg-header-row: rgba(124, 58, 237, 0.12);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-focus: #7c3aed;
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-header: #c4b5fd;
+
+  --accent-grad: linear-gradient(135deg, #7c3aed, #a855f7);
+  --accent-shadow: rgba(124, 58, 237, 0.4);
+  --accent-shadow-h: rgba(124, 58, 237, 0.55);
+
+  --author-bg: rgba(99, 102, 241, 0.15);
+  --author-color: #a5b4fc;
+  --isbn-bg: rgba(15, 23, 42, 0.6);
+  --isbn-color: #7dd3fc;
+  --isbn-border: rgba(125, 211, 252, 0.15);
+
+  --input-bg: transparent;
+  --input-color: #e2e8f0;
+  --field-label: #94a3b8;
+  --outline-color: rgba(255, 255, 255, 0.12);
+  --outline-hover: rgba(124, 58, 237, 0.5);
+
+  --modal-bg: #111827;
+  --modal-border: rgba(124, 58, 237, 0.2);
+  --modal-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+
+  --cal-bg: #1e293b;
+  --cal-text: #e2e8f0;
+
+  --radial-1: rgba(124, 58, 237, 0.18);
+  --radial-2: rgba(168, 85, 247, 0.12);
+  --radial-3: rgba(56, 30, 114, 0.08);
+
+  --spinner-overlay: rgba(10, 12, 28, 0.55);
+
+  --toggle-bg: rgba(255, 255, 255, 0.08);
+  --toggle-hover: rgba(255, 255, 255, 0.14);
+  --toggle-color: #c4b5fd;
+}
+
+[data-theme="light"] {
+  --bg-base: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-hov: rgba(124, 58, 237, 0.04);
+  --bg-header-row: rgba(124, 58, 237, 0.06);
+  --border-color: #e2e8f0;
+  --border-focus: #7c3aed;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-header: #6d28d9;
+
+  --accent-grad: linear-gradient(135deg, #7c3aed, #a855f7);
+  --accent-shadow: rgba(124, 58, 237, 0.25);
+  --accent-shadow-h: rgba(124, 58, 237, 0.38);
+
+  --author-bg: #ede9fe;
+  --author-color: #5b21b6;
+  --isbn-bg: #f0f9ff;
+  --isbn-color: #0369a1;
+  --isbn-border: #bae6fd;
+
+  --input-bg: #ffffff;
+  --input-color: #0f172a;
+  --field-label: #64748b;
+  --outline-color: #cbd5e1;
+  --outline-hover: rgba(124, 58, 237, 0.35);
+
+  --modal-bg: #ffffff;
+  --modal-border: rgba(124, 58, 237, 0.12);
+  --modal-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+
+  --cal-bg: #ffffff;
+  --cal-text: #0f172a;
+
+  --radial-1: rgba(124, 58, 237, 0.04);
+  --radial-2: rgba(168, 85, 247, 0.03);
+  --radial-3: rgba(56, 30, 114, 0.02);
+
+  --spinner-overlay: rgba(248, 250, 252, 0.7);
+
+  --toggle-bg: #e2e8f0;
+  --toggle-hover: #cbd5e1;
+  --toggle-color: #7c3aed;
+}
+
+/* ── Reset & Base ───────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.25s, color 0.25s;
+}
+
+/* Force Angular Material components to use our theme colours in light mode */
+[data-theme="light"] .mat-mdc-form-field .mdc-text-field {
+  background-color: var(--input-bg) !important;
+}
+
+[data-theme="light"] .mat-mdc-table {
+  background-color: transparent !important;
+}
+
+[data-theme="light"] .mat-mdc-paginator {
+  background-color: transparent !important;
+}
+
+/* Override Angular Material's default body background system tokens */
+[data-theme="light"] {
+  --mat-sys-background: #f8fafc;
+  --mat-sys-surface: #ffffff;
+  --mat-app-background-color: #f8fafc;
+  background-color: #f8fafc;
+}
+
+[data-theme="light"] body {
+  background-color: #f8fafc !important;
+}
+
+
+/* ── Animated background ────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, var(--radial-1) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, var(--radial-2) 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 50%, var(--radial-3) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.3s;
+}
+
+app-root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 58, 237, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 58, 237, 0.6);
+}
+
+/* ── Angular Material dark/light overrides (via CSS vars) ───────── */
+.mat-mdc-input-element {
+  color: var(--input-color) !important;
+}
+
+.mat-mdc-floating-label {
+  color: var(--field-label) !important;
+}
+
+.mat-mdc-form-field-label {
+  color: var(--field-label) !important;
+}
+
+.mdc-text-field--outlined .mdc-notched-outline__leading,
+.mdc-text-field--outlined .mdc-notched-outline__notch,
+.mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: var(--outline-color) !important;
+}
+
+.mdc-text-field--outlined:hover .mdc-notched-outline__leading,
+.mdc-text-field--outlined:hover .mdc-notched-outline__notch,
+.mdc-text-field--outlined:hover .mdc-notched-outline__trailing {
+  border-color: var(--outline-hover) !important;
+}
+
+.mdc-text-field--focused .mdc-notched-outline__leading,
+.mdc-text-field--focused .mdc-notched-outline__notch,
+.mdc-text-field--focused .mdc-notched-outline__trailing {
+  border-color: var(--border-focus) !important;
+}
+
+/* Dialog (modal) */
+.book-dialog .mat-mdc-dialog-container,
+.book-dialog .mdc-dialog__surface {
+  background: var(--modal-bg) !important;
+  border: 1px solid var(--modal-border) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--modal-shadow) !important;
+}
+
+/* Datepicker calendar */
+.mat-datepicker-content {
+  background: var(--cal-bg) !important;
+  color: var(--cal-text) !important;
+}
+
+.mat-calendar-body-cell-content {
+  color: var(--cal-text) !important;
+}
+
+.mat-calendar-body-selected {
+  background: #7c3aed !important;
+}
+
+.mat-calendar-body-today {
+  border-color: #a855f7 !important;
+}
+
+.mat-mdc-icon-button {
+  color: var(--text-secondary) !important;
+}
+
+.mat-calendar-arrow {
+  fill: var(--cal-text) !important;
+}
+
+.mat-calendar-table-header {
+  color: var(--text-secondary) !important;
+}
+
+/* Table rows driven by CSS vars */
+.mat-mdc-row {
+  border-bottom: 1px solid var(--border-color) !important;
+  transition: background 0.15s;
+}
+
+.mat-mdc-row:hover {
+  background: var(--bg-surface-hov) !important;
+}
+
+.mat-mdc-cell {
+  color: var(--text-secondary) !important;
+  font-size: 0.9rem !important;
+}
+
+.mat-mdc-header-row {
+  background: var(--bg-header-row) !important;
+}
+
+.mat-mdc-header-cell {
+  color: var(--text-header) !important;
+  font-weight: 700 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+/* Sort arrow */
+.mat-sort-header-arrow {
+  color: #a78bfa !important;
+}
+
+/* Toastr */
+#toast-container .ngx-toastr {
+  background: var(--modal-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2) !important;
+  font-family: 'Inter', sans-serif !important;
+  color: var(--text-primary) !important;
+}
+
+#toast-container .toast-success {
+  border-left: 3px solid #22c55e !important;
+}
+
+#toast-container .toast-error {
+  border-left: 3px solid #ef4444 !important;
+}
+
+#toast-container .toast-info {
+  border-left: 3px solid #38bdf8 !important;
+}
+
+#toast-container .toast-title {
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+#toast-container .toast-message {
+  color: var(--text-secondary) !important;
+}
+
+.toast-progress {
+  background: rgba(124, 58, 237, 0.6) !important;
+}
+
+/* Mat chip */
+.mat-mdc-chip {
+  border-radius: 20px !important;
+}
